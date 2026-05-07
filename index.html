@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>VanBerto's — Estudo do Meio</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800;900&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --card1b: #f97316;
+  --card2b: #22c55e;
+  --card3b: #a855f7;
+  --ink: #1a1a2e;
+  --font-head: 'Baloo 2', cursive;
+  --font-body: 'Quicksand', sans-serif;
+  --shadow: 0 8px 32px rgba(30,60,120,.13);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100vh; overscroll-behavior: none; user-select: none; -webkit-user-select: none; }
+
+body {
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #b3d9f7;
+}
+
+/* ── SKY SCENE ── */
+.sky-scene {
+  position: fixed; inset: 0; z-index: 0;
+  background: linear-gradient(180deg, #a8d5f5 0%, #c2e4fa 40%, #daeffe 70%, #eef7ff 100%);
+  overflow: hidden;
+}
+
+.sun {
+  position: absolute; top: 6%; right: 10%;
+  width: 80px; height: 80px; border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #ffe87a, #ffcc00 55%, #ffaa00);
+  box-shadow: 0 0 0 14px rgba(255,220,50,.18), 0 0 0 28px rgba(255,200,30,.10), 0 0 60px rgba(255,180,0,.3);
+  animation: sunPulse 4s ease-in-out infinite;
+}
+@keyframes sunPulse {
+  0%,100% { box-shadow: 0 0 0 14px rgba(255,220,50,.18), 0 0 0 28px rgba(255,200,30,.10), 0 0 60px rgba(255,180,0,.3); }
+  50%      { box-shadow: 0 0 0 20px rgba(255,220,50,.22), 0 0 0 38px rgba(255,200,30,.12), 0 0 80px rgba(255,200,0,.35); }
+}
+
+.cloud {
+  position: absolute; border-radius: 50px;
+  background: rgba(255,255,255,.92); filter: blur(1px);
+  animation: cloudDrift linear infinite;
+}
+.cloud::before, .cloud::after {
+  content: ''; position: absolute;
+  background: rgba(255,255,255,.92); border-radius: 50%;
+}
+.c1 { width:120px; height:36px; top:12%; left:-140px; animation-duration:38s; animation-delay:-12s; }
+.c1::before { width:56px; height:56px; top:-24px; left:16px; }
+.c1::after  { width:40px; height:40px; top:-16px; left:54px; }
+.c2 { width:90px; height:28px; top:22%; left:-110px; animation-duration:52s; animation-delay:-30s; opacity:.75; }
+.c2::before { width:44px; height:44px; top:-20px; left:12px; }
+.c2::after  { width:32px; height:32px; top:-12px; left:44px; }
+.c3 { width:160px; height:42px; top:7%; left:-180px; animation-duration:44s; animation-delay:-5s; opacity:.6; }
+.c3::before { width:64px; height:64px; top:-28px; left:22px; }
+.c3::after  { width:50px; height:50px; top:-20px; left:72px; }
+@keyframes cloudDrift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(100vw + 200px)); }
+}
+
+.bird {
+  position: absolute; font-size: 1.4rem;
+  animation: birdFly linear infinite; opacity: .7; filter: grayscale(.3);
+}
+@keyframes birdFly {
+  from { transform: translateX(-60px) scaleX(-1); }
+  to   { transform: translateX(calc(100vw + 60px)) scaleX(-1); }
+}
+
+.ground {
+  position: fixed; bottom: 0; left: 0; right: 0; height: 72px; z-index: 1;
+  background: linear-gradient(180deg, #6ec86e 0%, #4aad4a 45%, #38903a 100%);
+  border-top: 4px solid #2d7a2d; box-shadow: 0 -4px 0 #5dc45d;
+}
+.ground::before {
+  content: ''; position: absolute; top: -14px; left: 0; right: 0; height: 18px;
+  background: radial-gradient(ellipse 22px 18px at 50% 100%, #6ec86e 99%, transparent 100%) repeat-x;
+  background-size: 30px 18px;
+}
+
+.flowers {
+  position: fixed; bottom: 68px; left: 0; right: 0; z-index: 2;
+  pointer-events: none; display: flex; gap: 18px; padding: 0 10px; justify-content: space-around;
+}
+.flower { font-size: 1.5rem; animation: flowerSway 3s ease-in-out infinite; }
+.flower:nth-child(2) { animation-delay: -.6s; }
+.flower:nth-child(3) { animation-delay: -1.2s; }
+.flower:nth-child(4) { animation-delay: -.3s; }
+.flower:nth-child(5) { animation-delay: -1.8s; }
+.flower:nth-child(6) { animation-delay: -.9s; }
+.flower:nth-child(7) { animation-delay: -2.4s; }
+.flower:nth-child(8) { animation-delay: -0.15s; }
+@keyframes flowerSway {
+  0%,100% { transform: rotate(-5deg); }
+  50%      { transform: rotate(5deg); }
+}
+
+.sparkle {
+  position: fixed; opacity: .6; pointer-events: none;
+  animation: sparkleDrift linear infinite; z-index: 1; font-size: 1.6rem;
+}
+@keyframes sparkleDrift {
+  from { transform: translateX(-100px) rotate(0deg) scale(.8); }
+  to   { transform: translateX(calc(100vw + 100px)) rotate(360deg) scale(1.1); }
+}
+
+/* ── HEADER ── */
+header {
+  position: sticky; top: 0; z-index: 200;
+  background: linear-gradient(135deg, #16a34a 0%, #22c55e 40%, #4ade80 70%, #86efac 100%);
+  border-bottom: 4px solid rgba(255,255,255,.5);
+  box-shadow: 0 4px 24px rgba(22,163,74,.35);
+  padding: .6rem 1rem .55rem; text-align: center; overflow: hidden;
+}
+header::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.25) 50%, transparent 70%);
+  animation: headerShimmer 3.5s ease-in-out infinite;
+}
+@keyframes headerShimmer {
+  0%   { transform: translateX(-100%); }
+  60%,100% { transform: translateX(150%); }
+}
+.hd-inner { position: relative; z-index: 1; }
+.hd-title-row { display: flex; align-items: center; justify-content: center; gap: .4rem; }
+header h1 {
+  font-family: var(--font-head);
+  font-size: clamp(1.7rem, 5.5vw, 2.5rem);
+  font-weight: 900; color: #fff; letter-spacing: -0.5px;
+  text-shadow: 0 2px 0 rgba(0,0,0,.15), 0 4px 16px rgba(0,80,40,.2);
+}
+.hd-robot {
+  height: clamp(34px, 6vw, 50px); width: auto;
+  filter: drop-shadow(0 0 10px rgba(255,255,255,.8));
+  animation: vbFloat 3.2s ease-in-out infinite;
+}
+@keyframes vbFloat {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+.hd-sub {
+  font-size: clamp(.85rem, 2.5vw, 1.05rem);
+  color: rgba(255,255,255,.95); font-weight: 800; margin-top: .15rem;
+  letter-spacing: .3px; text-shadow: 0 1px 4px rgba(0,0,0,.12);
+}
+.hd-pill {
+  display: inline-block; background: rgba(255,255,255,.25);
+  border-radius: 50px; padding: 1px 7px; font-size: .9em;
+}
+.hd-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: .4rem; }
+.hd-tags span {
+  font-family: var(--font-head);
+  font-size: clamp(.7rem, 2vw, .8rem); font-weight: 800;
+  background: rgba(255,255,255,.28); color: #fff;
+  border: 2px solid rgba(255,255,255,.5); border-radius: 50px;
+  padding: 3px 10px; letter-spacing: .3px; backdrop-filter: blur(4px);
+}
+
+/* ── MAIN ── */
+main {
+  position: relative; z-index: 10;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 1rem; padding: 1.2rem 1rem 130px;
+}
+
+/* ── GAMES GRID ── */
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 14px; width: 100%; max-width: 520px;
+  align-items: stretch;
+}
+
+/* ── GAME CARD ── */
+.game-card {
+  display: flex; flex-direction: column; align-items: center; gap: 0;
+  background: #fff; border-radius: 24px;
+  box-shadow: 0 6px 0 rgba(0,0,0,.12), 0 12px 36px rgba(30,60,120,.14);
+  border: 3px solid rgba(255,255,255,.95);
+  text-decoration: none; color: var(--ink); cursor: pointer;
+  transition: transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s;
+  position: relative; overflow: hidden; height: 100%;
+}
+.game-card:hover  { transform: translateY(-7px) scale(1.04); box-shadow: 0 14px 0 rgba(0,0,0,.10), 0 20px 50px rgba(30,60,120,.22); }
+.game-card:active { transform: scale(.97); box-shadow: 0 2px 0 rgba(0,0,0,.12); }
+
+/* Coloured top banner per card */
+.card-banner {
+  width: 100%; padding: 1.4rem .9rem 1rem;
+  display: flex; flex-direction: column; align-items: center; gap: .5rem;
+  position: relative;
+}
+.game-card:nth-child(1) .card-banner { background: linear-gradient(160deg, #fde8d0 0%, #ffd1a4 100%); }
+.game-card:nth-child(2) .card-banner { background: linear-gradient(160deg, #d0f5e8 0%, #a7f0cc 100%); }
+.game-card:nth-child(3) .card-banner { background: linear-gradient(160deg, #ecdeff 0%, #d8b4fe 100%); }
+
+/* Icon circle */
+.game-icon-wrap {
+  width: 72px; height: 72px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,.13), inset 0 1px 0 rgba(255,255,255,.7);
+  animation: iconBob 3s ease-in-out infinite;
+}
+.game-card:nth-child(1) .game-icon-wrap { background: linear-gradient(145deg, #fff7ed, #ffedd5); }
+.game-card:nth-child(2) .game-icon-wrap { background: linear-gradient(145deg, #f0fdf4, #dcfce7); }
+.game-card:nth-child(3) .game-icon-wrap { background: linear-gradient(145deg, #faf5ff, #f3e8ff); }
+.game-card:nth-child(2) .game-icon-wrap { animation-delay: -.8s; }
+.game-card:nth-child(3) .game-icon-wrap { animation-delay: -1.6s; }
+@keyframes iconBob {
+  0%,100% { transform: translateY(0) rotate(-2deg); }
+  50%      { transform: translateY(-7px) rotate(2deg); }
+}
+
+.game-icon {
+  font-size: 2.6rem; line-height: 1;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,.15));
+}
+
+/* Divider wave between banner and body */
+.card-banner::after {
+  content: '';
+  position: absolute; bottom: -1px; left: 0; right: 0;
+  height: 14px;
+  background: #fff;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+/* Card body */
+.card-body {
+  width: 100%; padding: .75rem .9rem 1.1rem;
+  display: flex; flex-direction: column; align-items: center; gap: .45rem;
+  flex: 1; justify-content: space-between;
+}
+
+.game-title {
+  font-family: var(--font-head);
+  font-size: clamp(.95rem, 3vw, 1.1rem);
+  font-weight: 900; text-align: center; color: var(--ink); line-height: 1.2;
+}
+.game-desc {
+  font-size: clamp(.72rem, 2vw, .82rem);
+  color: #666; text-align: center; font-weight: 600; line-height: 1.35;
+  margin-bottom: .2rem;
+}
+.play-btn {
+  font-family: var(--font-head);
+  font-size: clamp(.82rem, 2.5vw, .92rem); font-weight: 800;
+  color: #fff; border: none; border-radius: 50px; padding: .5rem 1.3rem;
+  cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.2);
+  transition: transform .13s, box-shadow .13s; letter-spacing: .4px;
+  display: flex; align-items: center; gap: .4rem;
+}
+.play-btn::before { content: '▶'; font-size: .75em; }
+.game-card:nth-child(1) .play-btn { background: linear-gradient(135deg, #fb923c, #ea580c); }
+.game-card:nth-child(2) .play-btn { background: linear-gradient(135deg, #34d399, #16a34a); }
+.game-card:nth-child(3) .play-btn { background: linear-gradient(135deg, #c084fc, #7c3aed); }
+.play-btn:hover  { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(0,0,0,.2); }
+.play-btn:active { transform: translateY(2px);  box-shadow: 0 2px 0 rgba(0,0,0,.2); }
+
+/* ── ROBOT ── */
+.robot-wrap { display: flex; flex-direction: column; align-items: center; gap: .5rem; margin-top: .5rem; }
+#robot-svg {
+  width: clamp(80px, 20vw, 110px); cursor: pointer;
+  animation: vbFloat 3.2s ease-in-out infinite;
+  filter: drop-shadow(0 8px 18px rgba(0,80,180,.18)); outline: none;
+}
+#robot-svg:focus-visible { outline: 3px solid #38bdf8; border-radius: 50%; }
+.bubble {
+  background: #fff; border-radius: 18px; padding: .55rem 1.1rem;
+  font-family: var(--font-head); font-size: clamp(.85rem, 2.8vw, 1rem);
+  font-weight: 800; color: var(--ink); box-shadow: var(--shadow);
+  border: 2.5px solid rgba(255,255,255,.9); max-width: 200px;
+  text-align: center; position: relative;
+  animation: bubblePop .3s cubic-bezier(.34,1.56,.64,1);
+}
+.bubble::after {
+  content: ''; position: absolute; bottom: -11px; left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent; border-top-color: #fff;
+}
+@keyframes bubblePop {
+  from { transform: scale(.8); opacity: 0; }
+  to   { transform: scale(1);  opacity: 1; }
+}
+#robot-svg.bounce {
+  animation: robotBounce .4s cubic-bezier(.34,1.56,.64,1), vbFloat 3.2s ease-in-out 0.4s infinite;
+}
+@keyframes robotBounce {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.15) rotate(-4deg); }
+  70%  { transform: scale(.95) rotate(3deg); }
+  100% { transform: scale(1); }
+}
+.vb-eyelid { transform-origin: center top; animation: blink 5s ease-in-out infinite; }
+@keyframes blink {
+  0%,90%,100% { transform: scaleY(0); }
+  94%,96%     { transform: scaleY(1); }
+}
+
+/* ── TITLE BADGE ── */
+.section-title {
+  font-family: var(--font-head); font-size: clamp(.85rem, 2.5vw, 1rem);
+  font-weight: 800; color: #166534;
+  background: rgba(255,255,255,.75); backdrop-filter: blur(8px);
+  border-radius: 50px; padding: 5px 18px;
+  border: 2px solid rgba(255,255,255,.9); box-shadow: var(--shadow);
+  letter-spacing: .4px; text-transform: uppercase;
+}
+
+/* ── SIGNATURE ── */
+.signature {
+  font-size: .72rem; color: rgba(60,90,130,.55); font-weight: 700;
+  letter-spacing: .6px; margin-top: .4rem;
+  background: rgba(255,255,255,.5); padding: 4px 14px; border-radius: 50px;
+}
+
+/* ── SECTION BLOCK (Numeracia, etc.) ── */
+.section-block {
+  width: 100%; max-width: 520px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.section-block-header {
+  display: flex; align-items: center; gap: .5rem;
+  background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+  border-radius: 50px; padding: .45rem 1.1rem;
+  box-shadow: 0 4px 14px rgba(14,165,233,.3);
+  align-self: flex-start;
+}
+.section-block-icon { font-size: 1.2rem; }
+.section-block-title {
+  font-family: var(--font-head); font-weight: 900;
+  font-size: clamp(.85rem, 2.5vw, 1rem);
+  color: #fff; letter-spacing: .3px;
+}
+
+/* num-card banner colours */
+.num-card:nth-child(1) .card-banner { background: linear-gradient(160deg, #e0f2fe 0%, #bae6fd 100%); }
+.num-card:nth-child(2) .card-banner { background: linear-gradient(160deg, #ccfbf1 0%, #99f6e4 100%); }
+.num-card:nth-child(1) .game-icon-wrap { background: linear-gradient(145deg, #f0f9ff, #e0f2fe); }
+.num-card:nth-child(2) .game-icon-wrap { background: linear-gradient(145deg, #f0fdfa, #ccfbf1); }
+.num-card:nth-child(1) .play-btn { background: linear-gradient(135deg, #38bdf8, #0284c7); }
+.num-card:nth-child(2) .play-btn { background: linear-gradient(135deg, #2dd4bf, #0d9488); }
+
+@media (max-width: 380px) {
+  .games-grid { gap: 10px; }
+  .game-card  { padding: 1rem .75rem .95rem; }
+  .bubble     { max-width: 175px; }
+}
+</style>
+</head>
+<body>
+
+<div class="sky-scene">
+  <div class="sun"></div>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+  <div class="bird" style="top:9%;font-size:1.2rem;animation-duration:18s;animation-delay:-4s">🐦</div>
+  <div class="bird" style="top:16%;font-size:1rem;animation-duration:25s;animation-delay:-12s">🐦</div>
+  <div class="bird" style="top:13%;font-size:.9rem;animation-duration:22s;animation-delay:-8s">🐦</div>
+</div>
+
+<div class="sparkle" style="top:10%;animation-duration:28s;animation-delay:-6s">⭐</div>
+<div class="sparkle" style="top:25%;font-size:1.2rem;animation-duration:36s;animation-delay:-18s">✨</div>
+<div class="sparkle" style="top:40%;font-size:2rem;animation-duration:44s;animation-delay:-28s">🌟</div>
+
+<div class="ground"></div>
+<div class="flowers">
+  <span class="flower">🌸</span>
+  <span class="flower">🌼</span>
+  <span class="flower">🌺</span>
+  <span class="flower">🌻</span>
+  <span class="flower">🌸</span>
+  <span class="flower">🌼</span>
+  <span class="flower">🌺</span>
+  <span class="flower">🌻</span>
+</div>
+
+<header>
+  <div class="hd-inner">
+    <div class="hd-title-row">
+      <svg class="hd-robot" aria-label="VanBerto" role="img" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e5f2ff"/><stop offset="100%" stop-color="#bfdbfe"/></linearGradient>
+          <linearGradient id="hvg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+        </defs>
+        <circle cx="40" cy="40" r="34" fill="rgba(147,197,253,0.28)"/>
+        <rect x="18" y="30" width="44" height="32" rx="14" fill="url(#hbg)"/>
+        <circle cx="40" cy="46" r="7" fill="#9ca3af"/>
+        <rect x="22" y="10" width="36" height="26" rx="13" fill="url(#hbg)"/>
+        <rect x="26" y="15" width="28" height="16" rx="8" fill="url(#hvg)"/>
+        <circle cx="33" cy="23" r="2.5" fill="#0f172a"/><circle cx="47" cy="23" r="2.5" fill="#0f172a"/>
+        <circle cx="34.2" cy="21.5" r="1" fill="white" opacity="0.8"/><circle cx="48.2" cy="21.5" r="1" fill="white" opacity="0.8"/>
+        <line x1="40" y1="10" x2="40" y2="4" stroke="#38bdf8" stroke-width="2"/><circle cx="40" cy="3" r="2.5" fill="#38bdf8"/>
+        <rect x="12" y="34" width="6" height="20" rx="3" fill="#e5e7eb"/>
+        <rect x="62" y="34" width="6" height="20" rx="3" fill="#e5e7eb"/>
+        <rect x="22" y="58" width="12" height="8" rx="3" fill="#1f2937"/><rect x="46" y="58" width="12" height="8" rx="3" fill="#1f2937"/>
+      </svg>
+      <h1>VanBerto's</h1>
+    </div>
+    <p class="hd-sub"><span class="hd-pill">🔢</span> Numeracia <span class="hd-pill">🎮</span></p>
+    <div class="hd-tags">
+      <span>🔢 Numeracia</span>
+      <span>🎮 Jogos</span>
+      <span>➕ Contar</span>
+      <span>⚖️ Comparar</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <span class="section-title">🎮 Escolhe o teu jogo!</span>
+
+  <div class="section-block">
+    <div class="games-grid">
+
+      <a class="game-card num-card" href="https://vvarzea.github.io/VanBerto-s-Conta-Comigo/" target="_blank" rel="noopener">
+        <div class="card-banner">
+          <div class="game-icon-wrap">
+            <div class="game-icon">🔢</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="game-title">Conta Comigo</div>
+          <div class="game-desc">Aprende a contar de forma divertida!</div>
+          <button class="play-btn">Jogar</button>
+        </div>
+      </a>
+
+      <a class="game-card num-card" href="https://vvarzea.github.io/-VanBerto-s-Comparar-Grupos/" target="_blank" rel="noopener">
+        <div class="card-banner">
+          <div class="game-icon-wrap">
+            <div class="game-icon">⚖️</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="game-title">Comparar Grupos</div>
+          <div class="game-desc">Descobre qual o grupo que tem mais!</div>
+          <button class="play-btn">Jogar</button>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <div class="robot-wrap">
+    <div class="bubble" id="bubble">Olá! 😊 Vamos jogar?</div>
+    <svg id="robot-svg" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"
+         aria-label="VanBerto - clica para falar comigo" role="button" tabindex="0">
+      <defs>
+        <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e5f2ff"/><stop offset="100%" stop-color="#bfdbfe"/></linearGradient>
+        <linearGradient id="visorGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+      </defs>
+      <circle cx="40" cy="40" r="34" fill="rgba(147,197,253,0.35)"/>
+      <rect x="18" y="30" width="44" height="32" rx="14" fill="url(#bodyGrad)"/>
+      <circle cx="40" cy="46" r="7" fill="#9ca3af"/>
+      <rect x="22" y="10" width="36" height="26" rx="13" fill="url(#bodyGrad)"/>
+      <rect x="26" y="15" width="28" height="16" rx="8" fill="url(#visorGrad)"/>
+      <rect class="vb-eyelid" x="26" y="15" width="28" height="16" rx="8" fill="#e5f2ff" opacity="0.9"/>
+      <circle cx="33" cy="23" r="2.5" fill="#0f172a"/><circle cx="47" cy="23" r="2.5" fill="#0f172a"/>
+      <circle cx="34.2" cy="21.5" r="1" fill="white" opacity="0.8"/><circle cx="48.2" cy="21.5" r="1" fill="white" opacity="0.8"/>
+      <line x1="40" y1="10" x2="40" y2="4" stroke="#38bdf8" stroke-width="2"/><circle cx="40" cy="3" r="2.5" fill="#38bdf8"/>
+      <rect x="12" y="34" width="6" height="20" rx="3" fill="#e5e7eb"/>
+      <rect id="vb-arm" x="62" y="34" width="6" height="20" rx="3" fill="#e5e7eb"/>
+      <rect x="22" y="58" width="12" height="8" rx="3" fill="#1f2937"/><rect x="46" y="58" width="12" height="8" rx="3" fill="#1f2937"/>
+    </svg>
+  </div>
+
+  <p class="signature">© Professora Vanda Várzea</p>
+</main>
+
+<script>
+'use strict';
+
+const MSGS = [
+  'Olá! 😊 Vamos jogar?',
+  'Escolhe um jogo! 🎮',
+  'Sabes contar até 10? 🔢',
+  'Vamos aprender a contar! 🌟',
+  'Força! Consegues! 💪',
+  'Qual grupo tem mais? ⚖️',
+  'Estou aqui para ajudar! 🤖',
+  'Vamos contar juntos! 🔢',
+  'Consegues comparar os grupos? ⚖️',
+  'Quantos são? Conta comigo! 🎉',
+];
+
+let mi = 0;
+let autoInterval = null;
+
+const GAME_MSGS = [
+  'Boa sorte! Vai a isso! 🚀',
+  'Consegues! Acredito em ti! 💪',
+  'Divirte-te! 🎉',
+  'Que aventura! 🌟',
+];
+
+function showBubble(msg) {
+  const el = document.getElementById('bubble');
+  const rb = document.getElementById('robot-svg');
+  el.textContent = msg;
+  rb.classList.remove('bounce');
+  void rb.offsetWidth;
+  rb.classList.add('bounce');
+}
+
+function nextMsg() {
+  mi = (mi + 1) % MSGS.length;
+  showBubble(MSGS[mi]);
+}
+
+function startAutoMsg() {
+  if (autoInterval) clearInterval(autoInterval);
+  autoInterval = setInterval(nextMsg, 5000);
+}
+
+function stopAutoMsg() {
+  if (autoInterval) { clearInterval(autoInterval); autoInterval = null; }
+}
+
+document.getElementById('robot-svg').addEventListener('click', nextMsg);
+document.getElementById('robot-svg').addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') nextMsg();
+});
+
+document.querySelectorAll('.game-card').forEach(card => {
+  card.addEventListener('click', () => {
+    stopAutoMsg();
+    const msg = GAME_MSGS[Math.floor(Math.random() * GAME_MSGS.length)];
+    showBubble(msg);
+    setTimeout(startAutoMsg, 6000);
+  });
+});
+
+startAutoMsg();
+window.addEventListener('load', () => {
+  setTimeout(() => showBubble(MSGS[0]), 600);
+});
+</script>
+</body>
+</html>
